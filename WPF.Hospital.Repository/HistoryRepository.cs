@@ -1,0 +1,56 @@
+﻿using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using WPF.Hospital.Model;
+using WPF.Hospital.Repository.Interface;
+
+namespace WPF.Hospital.Repository
+{
+    public class HistoryRepository: IHistoryRepository
+    {
+        private readonly HospitalDbContext _context;
+        public HistoryRepository(HospitalDbContext context)
+        {
+            context = context;
+
+        }
+        public void Add(History entity)
+        {
+            _context.History.Add(entity);
+
+        }
+        public void Update(History entity)
+        {
+            _context.History.Update(entity);
+        }
+        public void Delete(int id)
+        {
+            var history = _context.History.Find(id);
+            if (history != null)
+            {
+                _context.History.Remove(history);
+            }
+        }
+        public IEnumerable<History> GetAll()
+        {
+            return _context.History.ToList();
+        }
+        public History Get(int id)
+        {
+           return _context.History.Find(id);
+
+        }
+        public int Save()
+        {
+            return _context.SaveChanges();
+        }
+        public  IEnumerable<History> GetByPatientId(int patientId)
+        {
+            return _context.History.Where(h=>h.PatientId == patientId).ToList();
+        }
+     
+    }
+}
